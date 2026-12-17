@@ -60,7 +60,7 @@ on:
         default: false
         required: false
 # gh workflow run mt-release.yml
-# gh workflow run mt-release.yml --ref $(git rev-parse --abbrev-ref HEAD) -f allowNonDefault=true
+# gh workflow run mt-release.yml --ref $(git rev-parse --abbrev-ref HEAD) -f allowNonDefault=true -f skipPublishRelease=true
 # gh workflow run mt-release.yml -f skipStoreAll=true
 # gh workflow run mt-release.yml -f skipStoreProduction=true
 # gh workflow run mt-release.yml -f skipPublishRelease=true
@@ -127,7 +127,7 @@ jobs:
 
       - name: MT setup
         id: mt-setup
-        uses: mtransitapps/gh-actions/.github/actions/setup@v1.5.2
+        uses: mtransitapps/gh-actions/.github/actions/setup@v1.5.3
         with:
           gradle-warm: true
 
@@ -138,6 +138,9 @@ jobs:
           MT_APP_RELEASE_REQUIRED_FILE="$MT_TEMP_DIR/mt_app_release_required";
           MT_APP_RELEASE_REQUIRED=true;
           echo "$MT_APP_RELEASE_REQUIRED" > $MT_APP_RELEASE_REQUIRED_FILE;
+
+      - name: MT pull GTFS static DB from LFS
+        run: git lfs pull --include="app-android/src/main/res-*/raw/*gtfs_static_db.db"
 
       - name: MT assemble release (APK & AAB)
         run: ./app-android/sh/assemble_release.sh

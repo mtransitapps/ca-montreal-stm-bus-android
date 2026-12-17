@@ -113,7 +113,7 @@ jobs:
 
       - name: MT setup
         id: mt-setup
-        uses: mtransitapps/gh-actions/.github/actions/setup@v1.5.2
+        uses: mtransitapps/gh-actions/.github/actions/setup@v1.5.3
         with:
           gradle-warm: true
           code-sync: ${{ github.ref == format('refs/heads/{0}', env.MT_DEFAULT_BRANCH_NAME) }}
@@ -134,6 +134,10 @@ jobs:
       - name: MT commit code change
         if: ${{ github.ref == format('refs/heads/{0}', env.MT_DEFAULT_BRANCH_NAME) || github.event_name == 'pull_request' }}
         run: ./sh/git/commit_code_change.sh
+
+      - name: MT pull GTFS archives from LFS
+        if: ${{ env.MT_IS_AGENCY_BIKE != 'true' && env.MT_IS_MAIN_REPO != 'true' }}
+        run: git lfs pull --include="agency-parser/archive/*"
 
       # DOWNLOAD (not PR, OR PR without archive data) AND PARSE (NOT main repo/bike)
       - name: MT download data (& archive)

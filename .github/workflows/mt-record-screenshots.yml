@@ -55,7 +55,7 @@ jobs:
           token: ${{ secrets.MT_PAT }}
 
       - name: MT setup
-        uses: mtransitapps/gh-actions/.github/actions/setup@v1.5.2
+        uses: mtransitapps/gh-actions/.github/actions/setup@v1.5.3
         with:
           gradle-warm: true
 
@@ -101,6 +101,10 @@ jobs:
           echo "Module app APK downloaded successfully to '$APK_PATH'."
         env:
           GH_TOKEN: ${{ secrets.MT_PAT }}
+
+      - name: MT pull GTFS static DB from LFS
+        if: steps.download-module-apk.outcome == 'failure' || github.event.inputs.buildFromSource == 'true'
+        run: git lfs pull --include="app-android/src/main/res-*/raw/*gtfs_static_db.db"
 
       - name: MT build this app release APK (fallback)
         if: steps.download-module-apk.outcome == 'failure' || github.event.inputs.buildFromSource == 'true'
