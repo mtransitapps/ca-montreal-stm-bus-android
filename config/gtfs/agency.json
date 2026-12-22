@@ -1,5 +1,9 @@
 {
     "target_route_type_id": 3,
+    "other_known_route_type_ids": [
+        1
+    ],
+    "other_known_route_type_ids_comment": "Subway agency module released",
     "additional_languages": [
         "en"
     ],
